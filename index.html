@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pastebin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+      </svg>
+      <h1>New Paste</h1>
+    </div>
+
+    <form id="paste-form" method="POST" action="/create">
+
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" placeholder="Untitled paste">
+      </div>
+
+      <div class="editor-wrapper">
+        <div class="editor-label">
+          <label for="content" style="margin-bottom:0">Content</label>
+        </div>
+        <textarea id="content" name="content" placeholder="Paste your text here..." spellcheck="false" required></textarea>
+      </div>
+
+      <div class="options-grid">
+        <div class="form-group" style="margin-bottom:0">
+          <label for="password">Password <span style="opacity:0.5">(optional)</span></label>
+          <input type="password" id="password" name="password" placeholder="Encrypt this paste">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0">
+          <label for="expiry">Expires in</label>
+          <select id="expiry" name="expiry">
+            <option value="never">Never</option>
+            <option value="10m">10 minutes</option>
+            <option value="1h" selected>1 hour</option>
+            <option value="1d">1 day</option>
+            <option value="burn">Burn after reading</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button type="reset" class="btn btn-ghost">Clear</button>
+        <button type="submit" class="btn btn-primary">Create Paste</button>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>
